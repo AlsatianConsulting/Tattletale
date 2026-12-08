@@ -1,0 +1,21 @@
+project: Tattletale
+phase: first build
+version: 0.1.0
+tasks:
+  - done: 31 categories in three tiers, real values, (i) on every value
+  - done: on-device check of every category (Pixel 7, Android 16)
+  - done: reinstall-survivor values verified across uninstall/reinstall
+  - todo: Widevine ID per-app check on Android 16
+  - todo: installed-apps view without QUERY_ALL_PACKAGES
+  - todo: release signing, GitHub repo
+complexity: L
+blockers: []
+needs_from_geoff:
+  - GitHub repo name and visibility (none created)
+  - feedback on the categories and the (i) wording
+definition_of_done:
+  - every category reads on a real phone without error
+  - every value has an (i) with all five parts
+  - no internet permission; report only on Share
+tests:
+  - ./gradlew :app:testDebugUnitTest

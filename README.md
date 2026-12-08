@@ -1,0 +1,59 @@
+# Tattletale
+
+Tattletale shows what any app on your Android phone can learn about you: the real identifiers and values this phone hands over, grouped by what an app needs to get them, and how far each one can follow you.
+
+![Home](docs/screenshots/home.png) ![Advanced](docs/screenshots/advanced.png) ![Device Motion](docs/screenshots/motion.png)
+
+## What it does
+
+The main screen lists 31 categories in three tiers:
+
+- **Passive** (green): read by any app with no prompt and nothing for you to approve. The Android ID, the advertising ID, the Widevine DRM ID, the exact firmware, when the phone last started and how many times, battery charge to the microampere-hour, storage to the byte, connected headphones by name, cameras and their specs, keyboards and their languages, accessibility services, live motion sensors, network addresses and VPN state, carrier and country, the GPU, fonts, how this app was installed, and whether the clipboard holds something.
+- **Needs Permission** (orange): behind a runtime prompt. Location (with the Wi-Fi network, nearby routers and cell tower IDs it unlocks), nearby and paired Bluetooth devices, SIMs and phone number, contacts, calendars, photos (the cameras that took them, and with media location, where), calls and messages, steps, accounts.
+- **Advanced** (pink): special access and clever uses of public APIs. Every installed app with its source and install time, app usage this week, what a web page inside an app sees (user agent, canvas, WebGL and audio fingerprints), and the values an app gets back after you delete and reinstall it.
+
+Each category opens a screen of the actual values. Every value has an **(i)** that says:
+
+- what it is;
+- what it links to (the same value in other apps, your account, the hardware);
+- what resets it;
+- what apps and SDKs commonly use it for;
+- how far it tracks you: **a lasting identifier**, **adds to a fingerprint**, **reveals something about you**, or **little use for tracking**, with why.
+
+A coloured dot beside each value shows the same at a glance.
+
+The share button builds a JSON report of everything Tattletale can read right now and hands it to the share sheet. Nothing is sent otherwise: Tattletale has no internet permission.
+
+## How to use it
+
+Open it and tap any row. A row with a lock needs a permission or a setting: open it and tap **Allow** (or **Open Settings** for Usage access) to see exactly what an app gets once you say yes. Revoke it again in Settings › Apps › Tattletale. Tap **(i)** on any value for what it means. **Read again** (top right) reads the values afresh.
+
+## Install
+
+Requires Android 10 (API 29) or later.
+
+```
+./gradlew :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/Tattletale-debug-*.apk
+```
+
+### If the install fails
+
+- `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: a build signed with another key is installed. `adb uninstall dev.alsatianconsulting.tattletale`, then install again.
+- `INSTALL_FAILED_OLDER_SDK`: the phone is older than Android 10.
+- The build cannot find the Android SDK: put `sdk.dir=/path/to/Android/sdk` in `local.properties`.
+
+## Limits
+
+- Values are what this phone gives this app. Some differ per app by design (the Android ID differs between developers; recent Android versions scope the Widevine ID per app): compare them in two apps to see.
+- The hardware serial, IMEI, ICCID and IMSI are refused to ordinary apps since Android 10; Tattletale shows the refusal.
+- Bluetooth scans for 6 s and satellites are listened for 4 s; more may be around.
+- Photo cameras and locations are read from the newest 200 photos.
+
+## Privacy
+
+Everything is read on the phone and shown on the phone. Tattletale has no internet permission, keeps nothing between runs, and makes a report only when you tap Share.
+
+## License
+
+Apache-2.0. © Alsatian Consulting, LLC.
