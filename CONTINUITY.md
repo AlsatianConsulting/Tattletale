@@ -21,6 +21,10 @@ Widevine ID on Android 16: a second copy (`-PidSuffix=.second`, same signing key
 Widevine ID but the same Android ID and ad ID: Widevine is per app there; the Infos text says so.
 
 Not done / next:
-- Installed-apps probe without QUERY_ALL_PACKAGES (what `<queries>` alone shows).
 - Release signing and a repo on GitHub (none created; Geoff to say).
 - Screenshots for the README come from the test Pixel with no identifiers shown.
+
+Later 2026-12-08: GitHub repo AlsatianConsulting/tattletale-dev created private (Geoff), main pushed.
+Added the Installed Apps Probe (`AppProbe.kt`): 58 named packages in 8 sensitive groups, checked the
+way an app with `<queries>` would, plus the launcher and web-link intent counts. Checked on the Pixel.
+Package names were chosen from well-known apps; one unknown to Android just reads as not installed.

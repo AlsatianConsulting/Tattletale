@@ -19,6 +19,7 @@ import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.ManageSearch
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.material.icons.outlined.Person
@@ -143,6 +144,8 @@ object Catalog {
         // ---- special and clever
         Category("apps", "Installed Apps", "Every app, its source and install time", Icons.Outlined.Apps, Tier.Special,
             blurb = "The full app list, which an app gets at install with no prompt.", collect = { SpecialProbes.apps(it) }),
+        Category("appprobe", "Installed Apps Probe", "What naming apps in a manifest reveals", Icons.Outlined.ManageSearch, Tier.Special,
+            blurb = "No permission needed: an app names other apps and learns which you have.", collect = { AppProbe.report(it) }),
         Category("usage", "App Usage", "Time in each app this week", Icons.Outlined.History, Tier.Special,
             special = Special.Usage,
             blurb = "What an app with Usage access learns about your days.", collect = { SpecialProbes.usage(it) }),

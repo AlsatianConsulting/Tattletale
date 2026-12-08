@@ -6,12 +6,12 @@ tasks:
   - done: on-device check of every category (Pixel 7, Android 16)
   - done: reinstall-survivor values verified across uninstall/reinstall
   - done: Widevine ID is per app on Android 16 (second-copy check)
-  - todo: installed-apps view without QUERY_ALL_PACKAGES
-  - todo: release signing, GitHub repo
+  - done: installed-apps probe (<queries>-style checks, launcher-intent count)
+  - done: GitHub repo AlsatianConsulting/tattletale-dev (private)
+  - todo: release signing
 complexity: L
 blockers: []
 needs_from_geoff:
-  - GitHub repo name and visibility (none created)
   - feedback on the categories and the (i) wording
 definition_of_done:
   - every category reads on a real phone without error

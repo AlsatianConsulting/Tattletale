@@ -6,11 +6,11 @@ Tattletale shows what any app on your Android phone can learn about you: the rea
 
 ## What it does
 
-The main screen lists 31 categories in three tiers:
+The main screen lists 32 categories in three tiers:
 
 - **Passive** (green): read by any app with no prompt and nothing for you to approve. The Android ID, the advertising ID, the Widevine DRM ID, the exact firmware, when the phone last started and how many times, battery charge to the microampere-hour, storage to the byte, connected headphones by name, cameras and their specs, keyboards and their languages, accessibility services, live motion sensors, network addresses and VPN state, carrier and country, the GPU, fonts, how this app was installed, and whether the clipboard holds something.
 - **Needs Permission** (orange): behind a runtime prompt. Location (with the Wi-Fi network, nearby routers and cell tower IDs it unlocks), nearby and paired Bluetooth devices, SIMs and phone number, contacts, calendars, photos (the cameras that took them, and with media location, where), calls and messages, steps, accounts.
-- **Advanced** (pink): special access and clever uses of public APIs. Every installed app with its source and install time, app usage this week, what a web page inside an app sees (user agent, canvas, WebGL and audio fingerprints), and the values an app gets back after you delete and reinstall it.
+- **Advanced** (pink): special access and clever uses of public APIs. Every installed app with its source and install time, an installed-apps probe (what an app learns with no permission by naming apps in its manifest: dating, health, religion, money, privacy tools, rooting tools, social, work), app usage this week, what a web page inside an app sees (user agent, canvas, WebGL and audio fingerprints), and the values an app gets back after you delete and reinstall it.
 
 Each category opens a screen of the actual values. Every value has an **(i)** that says:
 

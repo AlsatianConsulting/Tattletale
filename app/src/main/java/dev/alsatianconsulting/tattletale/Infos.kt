@@ -394,6 +394,16 @@ object Infos {
         tracking = Identifier,
         why = "The list with its install times is near-unique and very revealing.",
     )
+    /** An app found by naming it: what having it suggests. */
+    fun appProbe(means: String) = Info(
+        what = "Whether this app is installed, learned by naming its package in the manifest's <queries>. No permission and no prompt.",
+        correlates = means,
+        resets = "Uninstalling the app.",
+        uses = "Ad SDKs and data brokers profile people by their apps; banks and games check for rooting tools; apps check for rivals.",
+        tracking = Personal,
+        why = "Which apps you have says what you do, believe and want, and the check is invisible.",
+    )
+
     val usage = Info(
         what = "How long and when you used each app.",
         correlates = "Your daily routine and interests.",
