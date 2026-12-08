@@ -38,3 +38,9 @@ defined by apps / system only. Holders from `requestedPermissionsFlags`, app ops
 for service grants the apps offering the service plus which are on (accessibility and IME by their
 managers; notification listeners and autofill from Settings.Secure; device admins from
 DevicePolicyManager). Checked on the Pixel 7.
+
+Icon (2026-12-08): Geoff picked option C of four (a loupe over the permission list) in the house
+style. `branding/icon.svg`, `icon-512.png`, `icon-1024.png`; `branding/make_icons.py` draws all four
+options (run with an output folder; render with headless Chrome). Launcher: adaptive layers
+`mipmap-*/ic_launcher_fg.png` (art scaled into the safe zone), background #0B0C0E, monochrome layer
+`ic_launcher_mono.png`, and a legacy `ic_launcher.png`.

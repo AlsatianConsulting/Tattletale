@@ -1,5 +1,7 @@
 # Tattletale
 
+<img src="branding/icon-512.png" width="128" alt="Tattletale icon">
+
 Tattletale shows what any app on your Android phone can learn about you: the real identifiers and values this phone hands over, grouped by what an app needs to get them, and how far each one can follow you.
 
 ![Home](docs/screenshots/home.png) ![Advanced](docs/screenshots/advanced.png) ![Device Motion](docs/screenshots/motion.png) ![Android Permissions](docs/screenshots/permissions.png) ![Special Access](docs/screenshots/special-access.png)
