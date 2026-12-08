@@ -4,7 +4,9 @@
 
 Tattletale shows what any app on your Android phone can learn about you: the real identifiers and values this phone hands over, grouped by what an app needs to get them, and how far each one can follow you.
 
-![Home](docs/screenshots/home.png) ![Advanced](docs/screenshots/advanced.png) ![Device Motion](docs/screenshots/motion.png) ![Android Permissions](docs/screenshots/permissions.png) ![Special Access](docs/screenshots/special-access.png)
+<img src="docs/screenshots/01-home.png" width="200"> <img src="docs/screenshots/10-device-identity.png" width="200"> <img src="docs/screenshots/11-info-sheet.png" width="200"> <img src="docs/screenshots/30-notification-access.png" width="200"> <img src="docs/screenshots/51-perm-special-access.png" width="200">
+
+Screenshots from a Pixel 7 (Android 16), location data redacted. More in the [wiki](https://github.com/AlsatianConsulting/Tattletale/wiki).
 
 ## What it does
 
@@ -35,7 +37,7 @@ Open it and tap any row. A row with a lock needs a permission or a setting: open
 
 ## Install
 
-Requires Android 10 (API 29) or later.
+Requires Android 10 (API 29) or later. Download the APK and `SHA256SUMS.txt` from the [latest release](https://github.com/AlsatianConsulting/Tattletale/releases/latest), or build it:
 
 ```
 ./gradlew :app:assembleDebug
