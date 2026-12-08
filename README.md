@@ -2,15 +2,17 @@
 
 Tattletale shows what any app on your Android phone can learn about you: the real identifiers and values this phone hands over, grouped by what an app needs to get them, and how far each one can follow you.
 
-![Home](docs/screenshots/home.png) ![Advanced](docs/screenshots/advanced.png) ![Device Motion](docs/screenshots/motion.png)
+![Home](docs/screenshots/home.png) ![Advanced](docs/screenshots/advanced.png) ![Device Motion](docs/screenshots/motion.png) ![Android Permissions](docs/screenshots/permissions.png) ![Special Access](docs/screenshots/special-access.png)
 
 ## What it does
 
-The main screen lists 32 categories in three tiers:
+The main screen lists 32 categories in three tiers, then a fourth section on Android's permissions:
 
 - **Passive** (green): read by any app with no prompt and nothing for you to approve. The Android ID, the advertising ID, the Widevine DRM ID, the exact firmware, when the phone last started and how many times, battery charge to the microampere-hour, storage to the byte, connected headphones by name, cameras and their specs, keyboards and their languages, accessibility services, live motion sensors, network addresses and VPN state, carrier and country, the GPU, fonts, how this app was installed, and whether the clipboard holds something.
 - **Needs Permission** (orange): behind a runtime prompt. Location (with the Wi-Fi network, nearby routers and cell tower IDs it unlocks), nearby and paired Bluetooth devices, SIMs and phone number, contacts, calendars, photos (the cameras that took them, and with media location, where), calls and messages, steps, accounts.
 - **Advanced** (pink): special access and clever uses of public APIs. Every installed app with its source and install time, an installed-apps probe (what an app learns with no permission by naming apps in its manifest: dating, health, religion, money, privacy tools, rooting tools, social, work), app usage this week, what a web page inside an app sees (user agent, canvas, WebGL and audio fingerprints), and the values an app gets back after you delete and reinstall it.
+
+- **Android Permissions** (blue): every permission this phone defines, read from Android itself and grouped the way it is granted. **How Permissions Work** explains install-time, runtime, special-access and system-only permissions and what "granted" means. Then a screen per runtime group (Location, Camera, Microphone, Contacts, Calendar, Phone, Call Logs, SMS, Photos/Video/Music, Nearby Devices, Body Sensors, Physical Activity, Notifications), Health Connect (one permission per data type, read and write), Special Access (notification listener, accessibility, keyboards, autofill, VPN, device admin, all files, usage, overlay, install apps…), Install-Time (INTERNET, AD_ID, QUERY_ALL_PACKAGES…), and **Every Other Permission** (the rest, with Android's own descriptions, grouped by who can hold them: about 2,000 on a Pixel 7). Each screen opens with what an app can do once the permission is granted; each permission shows its protection level and which installed apps ask for it and hold it. Service grants (notification listener, accessibility, keyboard, autofill, VPN, device admin) show which apps offer one and which are switched on.
 
 Each category opens a screen of the actual values. Every value has an **(i)** that says:
 

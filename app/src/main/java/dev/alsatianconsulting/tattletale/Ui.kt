@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Science
@@ -82,6 +83,7 @@ object Palette {
         Tier.Passive -> Color(0xFF34C759)
         Tier.Permission -> Color(0xFFFF9F0A)
         Tier.Special -> Color(0xFFFF375F)
+        Tier.Permissions -> Color(0xFF0A84FF)
     }
 
     fun tracking(t: Tracking) = when (t) {
@@ -96,6 +98,7 @@ private fun tierIcon(t: Tier) = when (t) {
     Tier.Passive -> Icons.Outlined.Visibility
     Tier.Permission -> Icons.Outlined.Shield
     Tier.Special -> Icons.Outlined.Science
+    Tier.Permissions -> Icons.Outlined.Key
 }
 
 fun Category.unlocked(c: Context): Boolean = when {
@@ -340,7 +343,7 @@ private fun ValueRow(item: Item, onInfo: () -> Unit) {
             }
             Spacer(Modifier.height(3.dp))
             SelectionContainer {
-                Text(item.value, color = Palette.text, fontSize = 15.sp, fontFamily = FontFamily.Monospace, maxLines = 40)
+                Text(item.value, color = Palette.text, fontSize = 15.sp, fontFamily = if (item.info != null && item.mono) FontFamily.Monospace else FontFamily.Default, maxLines = 40)
             }
         }
         if (item.info != null) {

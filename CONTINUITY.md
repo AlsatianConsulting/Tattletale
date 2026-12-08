@@ -28,3 +28,13 @@ Later 2026-12-08: GitHub repo AlsatianConsulting/tattletale-dev created private 
 Added the Installed Apps Probe (`AppProbe.kt`): 58 named packages in 8 sensitive groups, checked the
 way an app with `<queries>` would, plus the launcher and web-link intent counts. Checked on the Pixel.
 Package names were chosen from well-known apps; one unknown to Android just reads as not installed.
+
+2026-12-08, later: Android Permissions section (Geoff: "go through all of the android app permissions
+possible, group them, and … explain what the android app permissions do when it's granted"). `Perms.kt`:
+curated groups (13 runtime groups, Health Connect built from the phone's `android.permission.health.*`,
+special access, install-time) with what granting allows; every other permission the phone defines
+(~1,800 on the Pixel 7) listed with Android's own description, grouped runtime / app op / install-time /
+defined by apps / system only. Holders from `requestedPermissionsFlags`, app ops for special access, and
+for service grants the apps offering the service plus which are on (accessibility and IME by their
+managers; notification listeners and autofill from Settings.Secure; device admins from
+DevicePolicyManager). Checked on the Pixel 7.

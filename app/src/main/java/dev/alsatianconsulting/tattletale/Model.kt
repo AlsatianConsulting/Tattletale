@@ -19,6 +19,10 @@ enum class Tier(val title: String, val footer: String) {
         "Advanced",
         "Special access granted in Settings, and clever uses of public APIs that tell more than they were meant to."
     ),
+    Permissions(
+        "Android Permissions",
+        "Every permission this phone defines, what an app can do once it is granted, and which of your apps hold it."
+    ),
 }
 
 /** How much a value helps someone follow you. */
@@ -49,6 +53,8 @@ data class Item(
     val label: String,
     val value: String,
     val info: Info? = null,
+    /** Values (IDs, addresses) in monospace; descriptions in the normal face. */
+    val mono: Boolean = true,
 )
 
 /** A group of values within a category. */

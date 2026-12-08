@@ -5,7 +5,7 @@ project: Tattletale
 phase: Testing
 summary: Android app showing what any app can learn about you, with the real values the phone gives and how far each one tracks you.
 updated: 2026-12-08
-last_step: 32 categories in three tiers with an (i) on every value; installed-apps probe; checked on a Pixel 7 (Android 16).
+last_step: Android Permissions section (every permission the phone defines, grouped, what granting allows, which apps hold it); checked on the Pixel 7.
 next_step: Geoff's review of categories and wording; release signing.
 started_date: 2026-12-08
 current_status: 0.1.0 debug build exercised on the Pixel 7; reinstall survivors and per-app Widevine ID verified on device.
@@ -18,6 +18,9 @@ tasks:
   - title: Installed apps probe
     status: done
     complexity: small
+  - title: Android Permissions section
+    status: done
+    complexity: medium
   - title: On-device check of every category
     status: done
     complexity: small

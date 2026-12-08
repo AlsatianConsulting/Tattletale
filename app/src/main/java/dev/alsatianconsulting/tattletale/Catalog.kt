@@ -36,6 +36,15 @@ import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Tv
 import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.InstallMobile
+import androidx.compose.material.icons.outlined.List
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.MonitorHeart
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Sms
+import androidx.compose.material.icons.outlined.HealthAndSafety
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /** One row on the main screen. */
@@ -153,6 +162,44 @@ object Catalog {
             blurb = "Browser-style fingerprinting from inside an app.", collect = { SpecialProbes.webview(it) }),
         Category("survivors", "Reinstall Survivors", "What stays when you delete an app", Icons.Outlined.Recycling, Tier.Special,
             blurb = "Values an app gets back after you delete and reinstall it.", collect = { SpecialProbes.survivors(it) }),
+
+        // ---- Android permissions
+        Category("perm_how", "How Permissions Work", "Install-time, runtime, special, system", Icons.Outlined.HelpOutline, Tier.Permissions,
+            blurb = "What each kind of permission is, and what granting one means.", collect = { Perms.explainer() }),
+        Perms.all.first { it.id == "perm_location" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.MyLocation, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_camera" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.CameraAlt, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_microphone" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.Mic, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_contacts" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.Contacts, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_calendar" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.CalendarMonth, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_phone" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.SimCard, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_calllog" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.Call, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_sms" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.Sms, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_media" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.Photo, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_nearby" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.Bluetooth, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_body" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.MonitorHeart, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_activity" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.DirectionsWalk, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_notifications" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.Notifications, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_health" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.HealthAndSafety, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_special" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.AdminPanelSettings, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Perms.all.first { it.id == "perm_install" }.let { g -> Category(g.id, g.title, g.subtitle, Icons.Outlined.InstallMobile, Tier.Permissions,
+            blurb = g.how, collect = { Perms.report(it, g) }) },
+        Category("perm_all", "Every Other Permission", "All the rest this phone defines", Icons.Outlined.List, Tier.Permissions,
+            blurb = "Hundreds more, with Android's own descriptions, grouped by who can hold them.", collect = { Perms.everything(it) }),
     )
 
     fun byId(id: String) = all.first { it.id == id }
