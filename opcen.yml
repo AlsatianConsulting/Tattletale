@@ -1,21 +1,29 @@
+# opcen.yml — OPCEN project tracker.
+# phase: Design | Code | Testing | Documentation | Release
+# task status: todo | doing | done   complexity: tiny | small | medium | large
 project: Tattletale
-phase: first build
-version: 0.1.0
+phase: Testing
+summary: Android app showing what any app can learn about you, with the real values the phone gives and how far each one tracks you.
+updated: 2026-12-08
+last_step: 32 categories in three tiers with an (i) on every value; installed-apps probe; checked on a Pixel 7 (Android 16).
+next_step: Geoff's review of categories and wording; release signing.
+started_date: 2026-12-08
+current_status: 0.1.0 debug build exercised on the Pixel 7; reinstall survivors and per-app Widevine ID verified on device.
+release_status: Not packaged.
+continuity_path: /Users/geoff/dev/Tattletale-dev/CONTINUITY.md
 tasks:
-  - done: 31 categories in three tiers, real values, (i) on every value
-  - done: on-device check of every category (Pixel 7, Android 16)
-  - done: reinstall-survivor values verified across uninstall/reinstall
-  - done: Widevine ID is per app on Android 16 (second-copy check)
-  - done: installed-apps probe (<queries>-style checks, launcher-intent count)
-  - done: GitHub repo AlsatianConsulting/tattletale-dev (private)
-  - todo: release signing
-complexity: L
+  - title: Categories, probes and the (i) text
+    status: done
+    complexity: large
+  - title: Installed apps probe
+    status: done
+    complexity: small
+  - title: On-device check of every category
+    status: done
+    complexity: small
+  - title: Release signing and packaging
+    status: todo
+    complexity: small
 blockers: []
 needs_from_geoff:
-  - feedback on the categories and the (i) wording
-definition_of_done:
-  - every category reads on a real phone without error
-  - every value has an (i) with all five parts
-  - no internet permission; report only on Share
-tests:
-  - ./gradlew :app:testDebugUnitTest
+  - Review of the categories and the (i) wording
