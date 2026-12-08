@@ -17,8 +17,10 @@ verified by uninstalling and reinstalling: Android ID, ad ID, Widevine ID, boot 
 build fingerprint and their combined hash came back identical. `/proc/version` is refused on
 Android 16, so the kernel release comes from `os.version`.
 
+Widevine ID on Android 16: a second copy (`-PidSuffix=.second`, same signing key) got a different
+Widevine ID but the same Android ID and ad ID: Widevine is per app there; the Infos text says so.
+
 Not done / next:
-- Compare the Widevine ID in two apps on Android 16 to settle whether it is per app there.
 - Installed-apps probe without QUERY_ALL_PACKAGES (what `<queries>` alone shows).
 - Release signing and a repo on GitHub (none created; Geoff to say).
 - Screenshots for the README come from the test Pixel with no identifiers shown.

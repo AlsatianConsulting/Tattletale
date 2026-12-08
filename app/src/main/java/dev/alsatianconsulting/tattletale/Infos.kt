@@ -32,11 +32,11 @@ object Infos {
     )
     val drmId = Info(
         what = "The Widevine DRM device ID (MediaDrm deviceUniqueId), used for licensed video playback.",
-        correlates = "Tied to the phone's DRM keys. On older Android versions every app saw the same value; recent versions scope it per app. Compare this value in two apps to tell which this phone does.",
+        correlates = "Tied to the phone's DRM keys. Older Android versions gave every app the same value, linking them all; on Android 16 (checked on a Pixel 7) each app gets its own, which still comes back unchanged after a reinstall.",
         resets = "A factory reset, on most phones; on some, nothing short of re-provisioning the DRM keys.",
         uses = "Streaming apps' licence checks, and fingerprinting SDKs that want an ID ads settings cannot reset.",
         tracking = Identifier,
-        why = "Hardware-backed, unaffected by ad settings or reinstalling, and needs no permission.",
+        why = "Hardware-backed, unaffected by ad settings or reinstalling, and needs no permission; on older Android it also links every app.",
     )
     val serial = Info(
         what = "The hardware serial number and IMEI. Since Android 10 ordinary apps are refused both.",

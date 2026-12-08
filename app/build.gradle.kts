@@ -16,6 +16,9 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = file("../VERSION").readText().trim()
+        // `-PidSuffix=.second` installs a second copy beside the first, to compare
+        // per-app values (Android ID, Widevine ID) between two apps.
+        (findProperty("idSuffix") as String?)?.let { applicationIdSuffix = it }
     }
 
     buildTypes {

@@ -5,7 +5,7 @@ tasks:
   - done: 31 categories in three tiers, real values, (i) on every value
   - done: on-device check of every category (Pixel 7, Android 16)
   - done: reinstall-survivor values verified across uninstall/reinstall
-  - todo: Widevine ID per-app check on Android 16
+  - done: Widevine ID is per app on Android 16 (second-copy check)
   - todo: installed-apps view without QUERY_ALL_PACKAGES
   - todo: release signing, GitHub repo
 complexity: L

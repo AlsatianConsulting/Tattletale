@@ -45,7 +45,7 @@ adb install -r app/build/outputs/apk/debug/Tattletale-debug-*.apk
 
 ## Limits
 
-- Values are what this phone gives this app. Some differ per app by design (the Android ID differs between developers; recent Android versions scope the Widevine ID per app): compare them in two apps to see.
+- Values are what this phone gives this app. Some differ per app by design (the Android ID differs between developers; on Android 16 the Widevine ID differs between apps, checked by installing a second copy with `-PidSuffix=.second`).
 - The hardware serial, IMEI, ICCID and IMSI are refused to ordinary apps since Android 10; Tattletale shows the refusal.
 - Bluetooth scans for 6 s and satellites are listened for 4 s; more may be around.
 - Photo cameras and locations are read from the newest 200 photos.
