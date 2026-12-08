@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.ToggleOn
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Share
@@ -84,6 +85,7 @@ object Palette {
         Tier.Permission -> Color(0xFFFF9F0A)
         Tier.Special -> Color(0xFFFF375F)
         Tier.Permissions -> Color(0xFF0A84FF)
+        Tier.SpecialAccess -> Color(0xFFBF5AF2)
     }
 
     fun tracking(t: Tracking) = when (t) {
@@ -99,10 +101,11 @@ private fun tierIcon(t: Tier) = when (t) {
     Tier.Permission -> Icons.Outlined.Shield
     Tier.Special -> Icons.Outlined.Science
     Tier.Permissions -> Icons.Outlined.Key
+    Tier.SpecialAccess -> Icons.Outlined.ToggleOn
 }
 
 fun Category.unlocked(c: Context): Boolean = when {
-    special == Special.Usage -> SpecialProbes.usageGranted(c)
+    special != null -> special.granted(c)
     permissions.isEmpty() -> true
     else -> permissions.any { PermissionProbes.granted(c, it) }
 }
@@ -258,6 +261,9 @@ private fun DetailScreen(cat: Category, onBack: () -> Unit) {
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         unlocked = cat.unlocked(context); run++
     }
+    val askHealth = rememberLauncherForActivityResult(androidx.health.connect.client.PermissionController.createRequestPermissionResultContract()) {
+        unlocked = cat.unlocked(context); run++
+    }
     LifecycleResumeEffect(Unit) {
         val now = cat.unlocked(context)
         if (now != unlocked) { unlocked = now; run++ }
@@ -291,12 +297,26 @@ private fun DetailScreen(cat: Category, onBack: () -> Unit) {
                         color = Palette.secondary, fontSize = 14.sp)
                     Spacer(Modifier.height(12.dp))
                     Button(onClick = {
-                        if (cat.special == Special.Usage) context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-                            .setData(Uri.parse("package:${context.packageName}")))
-                        else ask.launch(cat.permissions.toTypedArray())
+                        when {
+                            cat.special == Special.Health -> askHealth.launch(HealthProbe.permissions)
+                            cat.special != null -> cat.special.intent(context)?.let { runCatching { context.startActivity(it) } }
+                            else -> ask.launch(cat.permissions.toTypedArray())
+                        }
                     }, colors = ButtonDefaults.buttonColors(containerColor = Palette.tier(cat.tier))) {
-                        Text(if (cat.special != null) "Open Settings" else "Allow", color = Color.Black)
+                        Text(if (cat.special != null && cat.special != Special.Health) "Open Settings" else "Allow", color = Color.Black)
                     }
+                }
+            }
+            if (unlocked && cat.special != null && cat.special != Special.Health) item {
+                Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${cat.special.title} is on for Tattletale.", color = Palette.tier(cat.tier), fontSize = 14.sp, modifier = Modifier.weight(1f))
+                    Button(onClick = {
+                        if (cat.special == Special.DeviceAdmin) {
+                            // An admin removes itself; Settings' screen for this only adds.
+                            context.getSystemService(android.app.admin.DevicePolicyManager::class.java).removeActiveAdmin(AdminReceiver.component(context))
+                            unlocked = false; run++
+                        } else cat.special.intent(context)?.let { runCatching { context.startActivity(it) } }
+                    }, colors = ButtonDefaults.buttonColors(containerColor = Palette.chrome)) { Text("Turn off", color = Palette.text) }
                 }
             }
             if (cat.id == "clipboard") item {

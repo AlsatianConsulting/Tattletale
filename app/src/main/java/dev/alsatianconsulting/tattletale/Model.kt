@@ -15,6 +15,10 @@ enum class Tier(val title: String, val footer: String) {
         "Needs Permission",
         "Android asks you the first time an app wants these. Once allowed, the app reads them whenever it runs."
     ),
+    SpecialAccess(
+        "Special App Access",
+        "Switches in Settings › Apps › Special app access, each with what an app that has it can see, send and do. Turn one on to see the real data; turn it off again after."
+    ),
     Special(
         "Advanced",
         "Special access granted in Settings, and clever uses of public APIs that tell more than they were meant to."

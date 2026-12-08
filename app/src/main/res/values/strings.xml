@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Tattletale</string>
+    <string name="a11y_description">Tattletale shows you what an accessibility service is told about other apps: the text on screen and what you tap and type. It keeps the last few dozen events in memory only, sends nothing, and performs no actions. Turn it off when you are done.</string>
 </resources>

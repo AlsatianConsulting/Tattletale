@@ -44,3 +44,16 @@ style. `branding/icon.svg`, `icon-512.png`, `icon-1024.png`; `branding/make_icon
 options (run with an output folder; render with headless Chrome). Launcher: adaptive layers
 `mipmap-*/ic_launcher_fg.png` (art scaled into the safe zone), background #0B0C0E, monochrome layer
 `ic_launcher_mono.png`, and a legacy `ic_launcher.png`.
+
+2026-12-08, later: Special App Access tier and live data for every user-grantable switch (Geoff: "data
+for all of the permissions that the user can grant and disable through the standard settings options").
+- `SpecialAccess.kt` (enum: granted() and the Settings intent for each), `Watchers.kt`
+  (NotificationWatcher listener, ScreenWatcher accessibility service, AdminReceiver with watch-login
+  only), `SpecialAccessProbes.kt`, `HealthProbe.kt` (connect-client 1.1.0, 20 read types, 30 days),
+  `CaptureProbes.kt` (camera frame, 3 s of audio, heart-rate sensor), `HealthRationaleActivity`.
+- Checked on the Pixel 7 with each turned on from adb (pm grant, cmd notification allow_listener /
+  allow_dnd, appops, settings put secure enabled_accessibility_services, dpm set-active-admin): every
+  screen read real data. Then all of it was turned off again. adb cannot remove a non-test device
+  admin: the app removes itself (Device Admin › Turn off; debug `--ez unadmin true`).
+- The debug dump now also runs on a running activity (`singleTop`, onNewIntent), so the services stay
+  bound while it runs. Reports holding notification or screen text were deleted after checking.

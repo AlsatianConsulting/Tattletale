@@ -45,6 +45,13 @@ import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material.icons.outlined.HealthAndSafety
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.DoNotDisturbOn
+import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.BatteryAlert
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.SettingsSuggest
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /** One row on the main screen. */
@@ -63,7 +70,6 @@ data class Category(
     val collect: suspend (Context) -> Report,
 )
 
-enum class Special(val title: String) { Usage("Usage access") }
 
 object Catalog {
 
@@ -150,12 +156,66 @@ object Catalog {
             permissions = listOf(Manifest.permission.GET_ACCOUNTS),
             blurb = "Accounts on the phone. The account types are readable without asking.", collect = { PermissionProbes.accounts(it) }),
 
+        Category("camera", "Camera", "A photo taken without you seeing it", Icons.Outlined.CameraAlt, Tier.Permission,
+            permissions = listOf(Manifest.permission.CAMERA),
+            blurb = "Camera access lets an app take a picture whenever it is open. Tattletale takes one frame, measures it and discards it.",
+            collect = { CaptureProbes.camera(it) }),
+        Category("microphone", "Microphone", "Sound recorded without a prompt each time", Icons.Outlined.Mic, Tier.Permission,
+            permissions = listOf(Manifest.permission.RECORD_AUDIO),
+            blurb = "Microphone access lets an app record whenever it is open. Tattletale records three seconds, measures them and discards them.",
+            collect = { CaptureProbes.microphone(it) }),
+        Category("bodysensors", "Body Sensors", "Heart rate", Icons.Outlined.MonitorHeart, Tier.Permission,
+            permissions = listOf(Manifest.permission.BODY_SENSORS),
+            blurb = "Heart rate and other body sensors.", collect = { CaptureProbes.bodySensors(it) }),
+        Category("health", "Health Data", "What Health Connect hands over", Icons.Outlined.HealthAndSafety, Tier.Permission,
+            special = Special.Health,
+            blurb = "Each health record type is its own switch in Health Connect. Allow some to see exactly what an app with them reads.",
+            collect = { HealthProbe.report(it) }),
+        // ---- special app access (switches in Settings)
+        Category("notifaccess", "Notification Access", "Every notification from every app", Icons.Outlined.NotificationsActive, Tier.SpecialAccess,
+            special = Special.Notifications,
+            blurb = "A notification listener reads every notification as it arrives: messages, codes, emails.",
+            collect = { SpecialAccessProbes.notifications(it) }),
+        Category("a11y", "Accessibility", "The screen of every app, and every tap", Icons.Outlined.AccessibilityNew, Tier.SpecialAccess,
+            special = Special.Accessibility,
+            blurb = "An accessibility service reads what is on screen in every app and can act for you.",
+            collect = { SpecialAccessProbes.accessibility(it) }),
+        Category("allfiles", "All Files Access", "Every file in shared storage", Icons.Outlined.FolderOpen, Tier.SpecialAccess,
+            special = Special.AllFiles,
+            blurb = "All-files access reads documents, downloads and every app's exports.",
+            collect = { SpecialAccessProbes.allFiles(it) }),
+        Category("dnd", "Do Not Disturb Access", "Your quiet hours and who gets through", Icons.Outlined.DoNotDisturbOn, Tier.SpecialAccess,
+            special = Special.Dnd,
+            blurb = "Do Not Disturb access reads and changes your interruption rules.",
+            collect = { SpecialAccessProbes.dnd(it) }),
+        Category("admin", "Device Admin", "Unlock attempts, lock and wipe", Icons.Outlined.AdminPanelSettings, Tier.SpecialAccess,
+            special = Special.DeviceAdmin,
+            blurb = "A device admin app sees failed unlocks and can lock or erase the phone.",
+            collect = { SpecialAccessProbes.deviceAdmin(it) }),
+        Category("alarms", "Alarms & Reminders", "Your next alarm, and exact wake-ups", Icons.Outlined.Alarm, Tier.SpecialAccess,
+            special = Special.ExactAlarms,
+            blurb = "Your next alarm is readable by any app; this switch lets an app wake the phone at exact times.",
+            collect = { SpecialAccessProbes.exactAlarms(it) }),
+        Category("batteryopt", "Unrestricted Battery", "Which apps run in the background", Icons.Outlined.BatteryAlert, Tier.SpecialAccess,
+            special = Special.Battery,
+            blurb = "Apps exempt from battery limits keep running, and collecting, all day.",
+            collect = { SpecialAccessProbes.battery(it) }),
+        Category("overlay", "Display Over Other Apps", "Windows on top of anything", Icons.Outlined.Layers, Tier.SpecialAccess,
+            special = Special.Overlay,
+            blurb = "Drawing over other apps: chat heads, and fake sign-in screens.", collect = { SpecialAccessProbes.overlay(it) }),
+        Category("installapps", "Install Unknown Apps", "Installing apps from outside a store", Icons.Outlined.InstallMobile, Tier.SpecialAccess,
+            special = Special.InstallApps,
+            blurb = "Installing other apps.", collect = { SpecialAccessProbes.installApps(it) }),
+        Category("writesettings", "Modify System Settings", "Brightness, timeout, ringtones", Icons.Outlined.SettingsSuggest, Tier.SpecialAccess,
+            special = Special.WriteSettings,
+            blurb = "Changing system settings.", collect = { SpecialAccessProbes.writeSettings(it) }),
+
         // ---- special and clever
         Category("apps", "Installed Apps", "Every app, its source and install time", Icons.Outlined.Apps, Tier.Special,
             blurb = "The full app list, which an app gets at install with no prompt.", collect = { SpecialProbes.apps(it) }),
         Category("appprobe", "Installed Apps Probe", "What naming apps in a manifest reveals", Icons.Outlined.ManageSearch, Tier.Special,
             blurb = "No permission needed: an app names other apps and learns which you have.", collect = { AppProbe.report(it) }),
-        Category("usage", "App Usage", "Time in each app this week", Icons.Outlined.History, Tier.Special,
+        Category("usage", "App Usage", "Time in each app this week", Icons.Outlined.History, Tier.SpecialAccess,
             special = Special.Usage,
             blurb = "What an app with Usage access learns about your days.", collect = { SpecialProbes.usage(it) }),
         Category("webview", "WebView Fingerprint", "What a page inside an app sees", Icons.Outlined.Fingerprint, Tier.Special,

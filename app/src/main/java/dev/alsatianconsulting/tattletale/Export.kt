@@ -19,8 +19,11 @@ object Export {
         val cats = JSONArray()
         for (cat in Catalog.all) {
             val o = JSONObject().put("id", cat.id).put("title", cat.title).put("tier", cat.tier.title)
+            // A runtime permission not granted gives nothing; a special-access
+            // screen still shows what any app can read and what the switch would allow.
             if (!cat.unlocked(c)) {
-                cats.put(o.put("allowed", false)); continue
+                o.put("allowed", false)
+                if (cat.special == null) { cats.put(o); continue }
             }
             val r = runCatching { runBlocking { cat.collect(c) } }
             r.onFailure { o.put("error", "${it.javaClass.simpleName}: ${it.message}") }
