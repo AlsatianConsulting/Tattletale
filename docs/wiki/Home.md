@@ -17,4 +17,4 @@ Tattletale shows what any app on your Android phone can learn about you: the rea
 - [[Building and releasing]]
 - [[Troubleshooting]]
 
-Screenshots are from a Pixel 7 on Android 16, with location data redacted.
+Screenshots are from Android's emulator, with made-up contacts and a public landmark as the location.
